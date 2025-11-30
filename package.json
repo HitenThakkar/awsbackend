@@ -1,0 +1,16 @@
+{
+  "name": "cloud-ecommerce-backend",
+  "version": "1.0.0",
+  "description": "Serverless e-commerce backend on AWS Lambda + API Gateway + DynamoDB",
+  "main": "index.js",
+  "scripts": {
+    "lint": "echo \"No lint configured\"",
+    "test": "echo \"No tests configured\""
+  },
+  "dependencies": {
+    "aws-sdk": "^2.1670.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^9.0.1"
+  }
+}

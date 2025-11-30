@@ -1,0 +1,94 @@
+service: cloud-ecommerce-backend
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-south-1
+  stage: dev
+  environment:
+    JWT_SECRET: your_jwt_secret_here
+    USERS_TABLE: Users
+    PRODUCTS_TABLE: Products
+    CART_TABLE: Cart
+    ORDERS_TABLE: Orders
+
+functions:
+  register:
+    handler: src/handlers/auth/register.handler
+    events:
+      - http:
+          path: auth/register
+          method: post
+          cors: true
+
+  login:
+    handler: src/handlers/auth/login.handler
+    events:
+      - http:
+          path: auth/login
+          method: post
+          cors: true
+
+  getProducts:
+    handler: src/handlers/products/getProducts.handler
+    events:
+      - http:
+          path: products
+          method: get
+          cors: true
+
+  getProductById:
+    handler: src/handlers/products/getProductById.handler
+    events:
+      - http:
+          path: products/{id}
+          method: get
+          cors: true
+
+  createProduct:
+    handler: src/handlers/products/createProduct.handler
+    events:
+      - http:
+          path: products
+          method: post
+          cors: true
+
+  getCart:
+    handler: src/handlers/cart/getCart.handler
+    events:
+      - http:
+          path: cart
+          method: get
+          cors: true
+
+  addToCart:
+    handler: src/handlers/cart/addToCart.handler
+    events:
+      - http:
+          path: cart
+          method: post
+          cors: true
+
+  removeFromCart:
+    handler: src/handlers/cart/removeFromCart.handler
+    events:
+      - http:
+          path: cart/remove
+          method: post
+          cors: true
+
+  placeOrder:
+    handler: src/handlers/orders/placeOrder.handler
+    events:
+      - http:
+          path: orders
+          method: post
+          cors: true
+
+  getOrders:
+    handler: src/handlers/orders/getOrders.handler
+    events:
+      - http:
+          path: orders
+          method: get
+          cors: true
